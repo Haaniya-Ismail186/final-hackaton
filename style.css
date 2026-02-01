@@ -107,54 +107,59 @@ body {
 
 /* --- Responsive View (Mobile) --- */
 @media (max-width: 768px) {
-  .header-container { 
+ .header-container { 
     display: flex;
-    /* Dono ko kinaron par karne ke liye ye kafi hai */
     justify-content: space-between; 
     align-items: center;
     width: 100%;
-    /* Padding lazmi rakhein taake kinaron se bilkul na chipke */
-    padding: 10px 20px; 
+    padding: 10px 16px;
     box-sizing: border-box;
-    position: relative; /* Menu box ko sahi jagah rakhne ke liye */
+    position: relative;
 }
 
+/* ✅ MOBILE MENU BUTTON */
 .mobile-menu-btn {
     display: flex;
-    flex-direction: column; /* Lines ko upar niche karne ke liye */
+    flex-direction: column;
     cursor: pointer;
-    /* 180px wala margin bilkul hata dein, space-between apna kaam khud karega */
-    margin-left: 180px; 
+
+    /* ❌ YEHI MAIN PROBLEM THA */
+    margin-left: 70%;   /* 180px REMOVE */
+    gap: 0px;
 }
 
 .mobile-menu-btn span {
-    width: 20px; /* Thora chota size mobile par behtar lagta hai */
-    height: 2px; 
-    background-color: black;
-    margin: 0px 0; /* Gap thora barhaya hai taake saaf dikhe */
+    width: 22px;
+    height: 2px;
+    background-color: #000;
+    margin: 4px 0;
     display: block;
 }
 
+/* ✅ DROPDOWN MENU */
 .menu-box {
-    /* Screenshot mein jo box kat raha tha, usay yahan se control karein */
     position: absolute;
-    top: 100%; /* Header ke bilkul niche */
-    right: 10px; /* Screen ke right edge se thora andar */
-    width: 180px; /* Fixed width taake box chota ho jaye */
-    background: white;
-    padding: 15px;
-    box-shadow: 0px 4px 10px rgba(0,0,0,0.1);
-    box-sizing: border-box;
+    top: 100%;
+    right: 0;                /* Screen ke bilkul andar */
+    width: max-content;      /* Content ke hisaab se */
+    min-width: 120px;
+
+    background:transparent;
+    padding: 10px 14px;
+    box-shadow: none;
+    
     z-index: 100;
 }
 
+/* ✅ MENU LINKS */
 .menu-box a {
     display: block;
-    white-space: nowrap; 
+    
     padding: 8px 0;
     text-decoration: none;
-    color: black;
+    color: #000;
     font-size: 14px;
+    margin-left: 0;      /* ❌ extra push hata diya */
 }
 
     .nav-container{
@@ -190,170 +195,3 @@ body {
     }
 }
 
-.hero {
-    padding: 80px 20px;
-    background-color: #ffffff;
-    margin-top: 0px;
-}
-
-.hero-container {
-    max-width: 1200px;
-    margin: 0 auto;
-    display: flex;
-    align-items: center;
-    gap: 50px;
-}
-
-/* Left Content */
-.content-box {
-    flex: 1;
-    font-size: 14px;
-    margin-left: 40px;
-}
-
-.content-box h1 {
-    font-size: 48px;
-    font-weight: 900;
-    line-height: 1.1;
-    margin-bottom: 20px;
-    font-size: 35px;
-   
-}
-
-.content-box h1 span {
-    background-color: #fff200; /* Yellow highlight */
-    padding: 0 4px;
-    margin-bottom: 2px;
-    
-}
-
-.content-box p {
-    font-size: 15px;
-    color: #555;
-    margin-bottom: 30px;
-    max-width: 500px;
-}
-
-/* CTA Form */
-.cta-form {
-    display: flex;
-    gap: 0;
-    margin-bottom: 20px;
-    max-width: 450px;
-}
-
-.cta-form input {
-    flex: 1;
-    padding: 15px;
-    border: 2px solid #007bff;
-    border-right: none;
-    border-radius: 5px 0 0 5px;
-    outline: none;
-}
-
-.cta-form button {
-    padding: 15px 25px;
-    background-color: #007bff;
-    color: white;
-    border: none;
-    border-radius: 0 5px 5px 0;
-    cursor: pointer;
-    font-weight: bold;
-}
-
-/* Features List */
-.features {
-    display: flex;
-    list-style: none;
-    gap: 20px;
-    font-size: 14px;
-    color: #777;
-}
-
-/* Right Side Image Grid */
-.image-grid {
-    flex: 1;
-    display: flex;
-    gap: 15px;
-    position: relative;
-    margin-left: 20px;
-}
-
-.main-card {
-    position: relative;
-}
-
-.main-card img {
-    border-radius: 15px;
-    border: 4px solid #9b51e0; /* Purple border */
-}
-
-.instagram-icon{
-    height: 50px;
-    width: 20px;
-}
-
-.side-cards {
-    display: flex;
-    flex-direction: column;
-    margin-top: 120px;
-    margin-right: 130px;
-    gap: 0 !important;
-}
-
-.side-cards img {
-    border-radius: 10px;
-    width: 190px;
-    height: 240px;
-    display: flex;
-}
-
-/* Responsive */
-@media (max-width: 992px) {
-    .hero-container {
-        flex-direction: column;
-        text-align: center;
-    }
-    
-    .cta-form {
-        margin: 0 auto 20px;
-    }
-    
-    .features {
-        justify-content: center;
-    }
-
-    .content-box h1{
-        margin-left:-15px;
-    }
-
-    .cta-form{
-        height: 60px;
-        width: 120% !important;
-        margin-left: -50px;
-        margin-right: 5px;
-    }
-
-    .content-box p{
-        margin-left: -5px;
-    }
-
-    .features{
-        margin-left: -80px;
-    }
-
-    .main-card {
-        margin-left: 240px;
-   
-    }
-
-    .instagram-icon{
-        margin-left: -360px;
-        width: -15px;
-    } 
-
-    .side-cards img{
-        margin-left: -50px;
-    }
-
-}
